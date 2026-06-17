@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisanal Eats & Coffee | Experience Our Menu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. NAVIGATION LAYER -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">The<span>LaunchpadCafe</span></a>
+            
+            <button class="nav-toggle" aria-label="Toggle Navigation" id="navToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#about">Our Story</a>
+                <a href="#menu">Explore Menu</a>
+                <a href="#location">Find Us</a>
+                <a href="#location" class="btn btn-nav-cta">Order For Pickup</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. IMMERSIVE VISUAL HERO -->
+        <section class="hero-section">
+            <div class="container hero-content text-center">
+                <span class="hero-sub">✨ Crafted Fresh Daily Locally</span>
+                <h1>Great Conversations Start Over Exceptional Flavors</h1>
+                <p>Step inside our cozy neighborhood retreat. From slow-roasted artisan espresso blocks to handmade daily pastries, we serve premium comfort crafted with absolute care.</p>
+                <div class="hero-ctas">
+                    <a href="#menu" class="btn btn-primary">View Today's Menu</a>
+                    <a href="#location" class="btn btn-secondary">Get Directions</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BRAND ETHOS / ABOUT SECTION -->
+        <section id="about" class="section-padding">
+            <div class="container split-layout">
+                <div class="split-visual">
+                    <div class="image-fallback">[ Warm, Welcoming Interior / Signature Dish Visual Grid ]</div>
+                </div>
+                <div class="split-text">
+                    <span class="section-tag">Our Philosophy</span>
+                    <h2>Fresh Ingredients, Small Batches, Made With Love</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">We believe that rushing food ruins the magic. That's why our signature doughs rest for 48 hours, and our single-origin coffee profiles are sourced ethically from independent micro-lot farms.</p>
+                    <p style="color: var(--text-muted);">Whether you're looking for a quiet morning corner to plug in and code, or catching up with your favorite person over dessert, we design our space to feel exactly like home.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE TABBED MENU SYSTEM -->
+        <section id="menu" class="section-padding bg-alt">
+            <div class="container menu-max-width">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h2>Explore Our Menu</h2>
+                    <p style="color: var(--text-muted); margin-top: 8px;">Skip the PDF downloads. Select a category below to browse our fresh house specialties.</p>
+                    
+                    <!-- Interactive Tab Controls -->
+                    <div class="menu-tabs">
+                        <button class="tab-btn active" data-target="drinks">Signature Drinks</button>
+                        <button class="tab-btn" data-target="mains">All-Day Plates</button>
+                        <button class="tab-btn" data-target="sweets">House Pastries</button>
+                    </div>
+                </div>
+
+                <!-- Tab Content 1: Drinks (Active by Default) -->
+                <div class="menu-content-pane active" id="drinks">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Sea Salt Cream Latte</h4>
+                            <span class="price">$5.50</span>
+                        </div>
+                        <p>Our signature double espresso pulled over cold whole milk, capped with smooth homemade salted vanilla cream topping.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Slow-Brewed Cold Brew</h4>
+                            <span class="price">$5.00</span>
+                        </div>
+                        <p>Steeped cold for 18 hours using premium single-origin beans resulting in an exceptionally smooth, low-acid chocolate profile.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Matcha Blossom Tonic</h4>
+                            <span class="price">$6.00</span>
+                        </div>
+                        <p>Ceremonial grade Japanese Uji matcha whisks paired with crisp artisanal tonic water and a dash of organic lavender syrup.</p>
+                    </div>
+                </div>
+
+                <!-- Tab Content 2: Mains (Hidden by Default) -->
+                <div class="menu-content-pane" id="mains">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Artisan Avocado Toast</h4>
+                            <span class="price">$12.50</span>
+                        </div>
+                        <p>Toasted thick-cut wild sourdough topped with smashed organic avocado, heirloom cherry tomatoes, feta crumbles, and chili oil flakes.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Truffle Mushroom Melt</h4>
+                            <span class="price">$14.00</span>
+                        </div>
+                        <p>Pan-seared cremini and oyster mushrooms, melted sharp gruyère cheese, and white truffle aioli pressed flat inside house brioche bread.</p>
+                    </div>
+                </div>
+
+                <!-- Tab Content 3: Sweets (Hidden by Default) -->
+                <div class="menu-content-pane" id="sweets">
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>The 48-Hour Almond Croissant</h4>
+                            <span class="price">$4.75</span>
+                        </div>
+                        <p>Flaky, hand-laminated buttery layers packed tight with rich frangipane almond cream fill, baked crisp and heavily dusted with powdered sugar.</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header">
+                            <h4>Burnt Basque Cheesecake Slice</h4>
+                            <span class="price">$6.50</span>
+                        </div>
+                        <p>Baked crustless at high heat to achieve an intensely caramelized outer glaze while preserving a velvety, ultra-creamy center core.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LOCATION & HIGH-SCANNABILITY OPENING HOURS -->
+        <section id="location" class="section-padding">
+            <div class="container split-layout reverse">
+                <div class="split-visual">
+                    <div class="map-box">[ Responsive Google Maps Local Embed Coordinates Module ]</div>
+                </div>
+                <div class="split-text">
+                    <h2>Visit Our Space</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 32px;">We are nestled right in the heart of the historic downtown area. Stop by to read, unwind, eat, or simply take a moment to breathe.</p>
+                    
+                    <div class="location-details">
+                        <p><strong>📍 Address:</strong> 742 Evergreen Terrace, Downtown District</p>
+                        <p><strong>📞 Hotline:</strong> <a href="tel:+1234567890" style="color: var(--primary-color); text-decoration: none;">(123) 456-7890</a></p>
+                    </div>
+
+                    <h4 style="margin-top: 32px; margin-bottom: 12px;">Operating Schedule</h4>
+                    <table class="schedule-table">
+                        <tr><td>Monday - Saturday</td><td>7:00 AM - 8:00 PM</td></tr>
+                        <tr><td>Sunday Coffee Hours</td><td>8:00 AM - 4:00 PM</td></tr>
+                    </table>
+                    <div class="status-indicator">● Happily Open Right Now — Come On In!</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <p>&copy; 2026 The Launchpad Cafe Group. All Rights Reserved.</p>
+            <p class="attribution">Digital Infrastructure by <a href="mailto:the.launchpaddev@gmail.com">The Launchpad Dev</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+/* ==========================================================================
+   1. DESIGN TOKENS & DEFENSIVE RESET
+   ========================================================================== */
+:root {
+    /* Brand Color Palette - Warm, Cozy Boutique Cafe Vibe */
+    --primary-color: #854d0e;       /* Deep Artisan Roasted Coffee Amber */
+    --primary-hover: #713f12;       /* Darker Espresso Tone for Hovers */
+    --accent-color: #fefcbf;        /* Warm Buttercream Accent */
+    --text-dark: #1c1917;           /* Rich Stone Black for text readability */
+    --text-muted: #57534e;          /* Muted Charcoal for descriptions */
+    --bg-light: #fffdfa;            /* Soft Cream-tinted Background */
+    --bg-alt: #f5f2eb;              /* Slightly Darker warm tone for alternate sections */
+    --border-color: #e7e5e4;        /* Soft stone borders */
+    
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 4px;           /* Crisp, clean artisanal angles */
+    --transition-speed: 0.2s;
+    --container-max-width: 1200px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. COMMON UTILITIES & STRUCTURAL COMPONENTS
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+@media (max-width: 768px) {
+    .section-padding { padding: 50px 0; }
+}
+
+.text-center { text-align: center; }
+
+/* Buttons Framework */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed) ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--text-dark);
+    color: var(--text-dark);
+}
+.btn-secondary:hover {
+    background-color: var(--bg-alt);
+}
+
+/* ==========================================================================
+   3. STICKY STYLISH NAVBAR LAYER
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-light);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    height: 76px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary-color);
+    font-weight: 400;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-menu a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+/* Mobile Toggles */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle .bar {
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-dark);
+    transition: all var(--transition-speed) ease;
+}
+
+/* ==========================================================================
+   4. IMMERSIVE TEXT HERO BLOCKS
+   ========================================================================== */
+.hero-section {
+    background: linear-gradient(rgba(113, 63, 18, 0.04) 0%, rgba(113, 63, 18, 0.01) 100%), var(--bg-light);
+    padding: 170px 0 110px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-content {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.hero-sub {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.hero-ctas {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   5. SPLIT PHOTO & TEXT SECTIONS
+   ========================================================================== */
+.split-layout {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+}
+
+.split-layout.reverse {
+    flex-direction: row-reverse;
+}
+
+.split-text, .split-visual {
+    flex: 1;
+    width: 100%;
+}
+
+.section-tag {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.split-text h2 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.image-fallback, .map-box {
+    background-color: var(--bg-alt);
+    height: 400px;
+    border-radius: var(--border-radius);
+    border: 1px dashed var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+    padding: 32px;
+}
+
+/* ==========================================================================
+   6. INTERACTIVE MENU COMPONENT VIEWPORTS
+   ========================================================================== */
+.menu-max-width {
+    max-width: 700px;
+}
+
+.menu-tabs {
+    display: inline-flex;
+    background-color: var(--bg-light);
+    padding: 4px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    margin-top: 24px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 24px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed) ease;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* Tab Toggle Management Content Panes */
+.menu-content-pane {
+    display: none; /* Safely hidden by grid engines until activated */
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.menu-content-pane.active {
+    display: flex;
+}
+
+.menu-item {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.item-header h4 {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.item-header .price {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 16px;
+}
+
+.menu-item p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. SCHEDULE TABLES & FOOTERS
+   ========================================================================== */
+.location-details p {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.schedule-table {
+    width: 100%;
+    max-width: 400px;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.schedule-table td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+.schedule-table tr:last-child td {
+    border-bottom: none;
+}
+
+.schedule-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+.status-indicator {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+}
+
+.site-footer {
+    background-color: var(--bg-alt);
+    color: var(--text-muted);
+    padding: 32px 0;
+    font-size: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.attribution a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE COMPATIBILITY BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 992px) {
+    .split-layout, .split-layout.reverse {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 32px; }
+    
+    .nav-toggle {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: absolute;
+        top: 76px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 76px);
+        background-color: var(--bg-light);
+        flex-direction: column;
+        padding: 40px 24px;
+        gap: 24px;
+        transition: left 0.3s ease-in-out;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .nav-menu.active {
+        left: 0;
+    }
+    
+    .btn-nav-cta {
+        width: 100%;
+    }
+    
+    .menu-tabs {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .tab-btn {
+        width: 100%;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
